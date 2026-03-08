@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bracket Counter - String Tool</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0b0b12;
+            --nav-bg: #0d0d16;
+            --card-bg: #16162a;
+            --input-bg: #1e1e38;
+            --text-main: #ffffff;
+            --text-muted: #9ba1a6;
+            --accent-purple: #5865f2;
+            --success-green: #43b581;
+            --error-red: #f04747;
+            --btn-gradient: linear-gradient(90deg, #6366f1, #8b5cf6);
+            --transition: all 0.25s ease;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            background-color: var(--nav-bg);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #1e1e2f;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .logo-icon {
+            background: var(--btn-gradient);
+            padding: 8px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-back-btn {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+        }
+
+        .nav-back-btn:hover {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* --- CONTENIDO --- */
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .tool-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        textarea {
+            width: 100%;
+            height: 250px;
+            background-color: var(--input-bg);
+            border: 2px solid #2d2d4d;
+            border-radius: 12px;
+            color: #d1d1f1;
+            padding: 15px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 1rem;
+            resize: vertical;
+            box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        textarea:focus {
+            border-color: var(--accent-purple);
+        }
+
+        /* Displays de resultados */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .stat-box {
+            background: #1c1c36;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #2d2d4d;
+        }
+
+        .stat-label {
+            display: block;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-purple);
+        }
+
+        .status-text {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .balanced {
+            color: var(--success-green);
+        }
+
+        .unbalanced {
+            color: var(--error-red);
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .btn-clear {
+            background-color: #31314a;
+            color: var(--text-main);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-clear:hover {
+            background-color: #414163;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo-section">
+            <div class="logo-icon">
+                <i class="fa-solid fa-code-branch"></i>
+            </div>
+            <span>Bracket Counter</span>
+        </div>
+        <a href="index.html" class="nav-back-btn">
+            <i class="fa-solid fa-house"></i> Go home
+        </a>
+    </nav>
+
+    <div class="container">
+        <div class="tool-card">
+            <textarea id="codeInput" placeholder="Paste your code here... the count is automatic"
+                oninput="processBrackets()"></textarea>
+
+            <div class="stats-container">
+                <div class="stat-box">
+                    <span class="stat-label">Open [</span>
+                    <span id="openCount" class="stat-value">0</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Closed ]</span>
+                    <span id="closeCount" class="stat-value">0</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Balance Status</span>
+                    <span id="statusDisplay" class="status-text">Empty</span>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-clear" onclick="clearCode()">
+                    <i class="fa-solid fa-trash-can"></i> Clear All
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function processBrackets() {
+            const code = document.getElementById('codeInput').value;
+            const openCount = (code.match(/\[/g) || []).length;
+            const closeCount = (code.match(/\]/g) || []).length;
+
+            document.getElementById('openCount').textContent = openCount;
+            document.getElementById('closeCount').textContent = closeCount;
+
+            const statusEl = document.getElementById('statusDisplay');
+
+            if (code.trim() === "") {
+                statusEl.textContent = "Empty";
+                statusEl.className = "status-text";
+            } else if (openCount === closeCount) {
+                statusEl.textContent = "Balanced";
+                statusEl.className = "status-text balanced";
+            } else {
+                statusEl.textContent = "Unbalanced";
+                statusEl.className = "status-text unbalanced";
+            }
+        }
+
+        function clearCode() {
+            document.getElementById('codeInput').value = "";
+            processBrackets();
+        }
+    </script>
+
+</body>
+
+</html>

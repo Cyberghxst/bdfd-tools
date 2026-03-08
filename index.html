@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bot Designer For Discord - Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0b0b12;
+            --nav-bg: #0d0d16;
+            --card-bg: #16162a;
+            --text-main: #ffffff;
+            --text-muted: #9ba1a6;
+            --accent-purple: #5865f2;
+            /* Estilo Discord */
+            --btn-gradient: linear-gradient(90deg, #6366f1, #8b5cf6);
+            --transition: all 0.25s ease;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            background-color: var(--nav-bg);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #1e1e2f;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            background: var(--btn-gradient);
+            padding: 8px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        .get-started-btn {
+            background: var(--btn-gradient);
+            color: white;
+            padding: 10px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: opacity 0.2s;
+        }
+
+        .get-started-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* --- CONTENIDO PRINCIPAL --- */
+        .container {
+            max-width: 1100px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        /* --- GRID DE HERRAMIENTAS --- */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+        }
+
+        /* Tarjeta */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 50px 30px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            background-color: #1c1c36;
+            border-color: #2d2d4d;
+            transform: translateY(-4px);
+        }
+
+        .icon-box {
+            background-color: #232342;
+            width: 65px;
+            height: 65px;
+            border-radius: 14px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 24px;
+            color: #a5b4fc;
+        }
+
+        .card h2 {
+            margin: 0 0 12px 0;
+            font-size: 1.4rem;
+            letter-spacing: 0.5px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin: 0;
+            max-width: 320px;
+        }
+
+        /* Ajuste para móviles */
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            /* Ocultar enlaces en móvil para simplicidad */
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo-section">
+            <div class="logo-icon">
+                <i class="fa-solid fa-code-merge"></i>
+            </div>
+            <span>Bot Designer For Discord Tooling</span>
+        </div>
+        <div class="nav-links">
+            <a href="#">GitHub</a>
+            <a href="#" class="get-started-btn">UWU</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="tools-grid">
+
+            <div class="card">
+                <div class="icon-box">
+                    <i class="fa-solid fa-code"></i>
+                </div>
+                <h2>Bracket Counter</h2>
+                <p>Count the number of brackets in your BDScript code.</p>
+                <a href="bracket-counter.html" class="get-started-btn">Try it out</a>
+            </div>
+
+            <div class="card">
+                <div class="icon-box">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h2>Code Escaper</h2>
+                <p>Escape your BDScript code.</p>
+                <a href="code-escaper.html" class="get-started-btn">Try it out</a>
+            </div>
+
+            <div class="card">
+                <div class="icon-box">
+                    <i class="fa-solid fa-file-lines"></i>
+                </div>
+                <h2>Placeholder System Maker</h2>
+                <p>Generate placeholder systems for your BDScript code.</p>
+                <a href="placeholder-system-maker.html" class="get-started-btn">Try it out</a>
+            </div>
+
+            <div class="card">
+                <div class="icon-box">
+                    <i class="fa-solid fa-rotate"></i>
+                </div>
+                <h2>Looping Tool</h2>
+                <p>Loop your BDScript code.</p>
+                <a href="looping-tool.html" class="get-started-btn">Try it out</a>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+
+</html>

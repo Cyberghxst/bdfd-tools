@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BDScript Looping Tool</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0b0b12;
+            --nav-bg: #0d0d16;
+            --card-bg: #16162a;
+            --input-bg: #1e1e38;
+            --text-main: #ffffff;
+            --text-muted: #9ba1a6;
+            --accent-purple: #5865f2;
+            --success-green: #43b581;
+            --btn-gradient: linear-gradient(90deg, #6366f1, #8b5cf6);
+            --transition: all 0.25s ease;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            background-color: var(--nav-bg);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #1e1e2f;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            background: var(--btn-gradient);
+            padding: 8px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-back-btn {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* --- TABS / MÉTODOS --- */
+        .method-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            background: #0d0d16;
+            padding: 5px;
+            border-radius: 12px;
+            width: fit-content;
+        }
+
+        .method-tab {
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .method-tab.active {
+            background: var(--accent-purple);
+            color: white;
+        }
+
+        /* --- LAYOUT --- */
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .tool-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        h3 {
+            margin-top: 0;
+            font-size: 1rem;
+            color: var(--accent-purple);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            background-color: var(--input-bg);
+            border: 2px solid #2d2d4d;
+            border-radius: 8px;
+            color: #d1d1f1;
+            padding: 12px;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+            outline: none;
+            font-family: 'Consolas', monospace;
+        }
+
+        /* --- RESULTADO --- */
+        .result-box {
+            background-color: #090915;
+            border: 1px solid #1e1e2f;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Consolas', monospace;
+            position: relative;
+            min-height: 100px;
+            white-space: pre-wrap;
+            word-break: break-all;
+            font-size: 0.9rem;
+        }
+
+        .btn-copy {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #2d2d4d;
+            color: white;
+            border: none;
+            padding: 8px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .btn-copy.success {
+            background: var(--success-green);
+        }
+
+        .warning-box {
+            background: rgba(255, 166, 0, 0.1);
+            border-left: 4px solid orange;
+            padding: 15px;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: #ffcc66;
+        }
+
+        .footer-actions {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: flex-end;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo-section">
+            <div class="logo-icon"><i class="fa-solid fa-rotate"></i></div>
+            <span>Looping Tool</span>
+        </div>
+        <a href="index.html" class="nav-back-btn"><i class="fa-solid fa-house"></i> Página Principal</a>
+    </nav>
+
+    <div class="container">
+
+        <div class="tool-card">
+            <h3><i class="fa-solid fa-sliders"></i> Configuración</h3>
+
+            <div class="method-selector">
+                <div class="method-tab active" onclick="setMethod('eval')">For Each Method (Safe)</div>
+                <div class="method-tab" title="Próximamente">For Each Method (Unsafe)</div>
+            </div>
+
+            <label>Código a repetir (Escaped Code)</label>
+            <textarea id="esc-code" placeholder="Ej: %{DOL}%username[%{DOL}%url[decode\;Element\]]"
+                oninput="generateLoop()"></textarea>
+
+            <label>Nombre del Elemento (Variable de iteración)</label>
+            <input type="text" id="element-name" value="Element" oninput="generateLoop()">
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div>
+                    <label>Separador Entrada</label>
+                    <input type="text" id="sep-in" value=", " oninput="generateLoop()">
+                </div>
+                <div>
+                    <label>Separador Salida</label>
+                    <input type="text" id="sep-out" value=" - " oninput="generateLoop()">
+                </div>
+            </div>
+
+            <label>Lista de Datos (Input)</label>
+            <input type="text" id="list-data" value="1, 2, 3" oninput="generateLoop()">
+        </div>
+
+        <div class="tool-card">
+            <h3><i class="fa-solid fa-code"></i> Código Generado</h3>
+            <div class="result-wrapper">
+                <div id="result-area" class="result-box"></div>
+                <button class="btn-copy" onclick="copyLoop(this)"><i class="fa-regular fa-copy"></i></button>
+            </div>
+
+            <div class="warning-box">
+                <i class="fa-solid fa-triangle-exclamation"></i> <strong>Nota:</strong> Si usas el elemento más de una
+                vez en tu código, recuerda guardarlo en una variable: <br>
+                <code>%{DOL}%var[c\;%{DOL}%url[decode\;Element\]]</code>
+            </div>
+
+            <div class="footer-actions" style="margin-top: 20px;">
+                <button class="btn-danger"
+                    style="background: transparent; color: #f04747; border: 1px solid #472a2a; padding: 10px 20px; border-radius: 8px; cursor:pointer;"
+                    onclick="resetFields()">Limpiar Todo</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function generateLoop() {
+            const code = document.getElementById('esc-code').value || '<ESCAPED_CODE>';
+            const element = document.getElementById('element-name').value || 'Element';
+            const list = document.getElementById('list-data').value || '<LIST>';
+            const sepIn = document.getElementById('sep-in').value || ', ';
+            const sepOut = document.getElementById('sep-out').value || ' - ';
+
+            // Construcción del Template de BDScript (Método Eval Seguro)
+            const template = `$textSplit[${code};${element}]
+$url[decode;$eval[$splitText[1]$replaceText[$url[encode;${list}];$url[encode;${sepIn}];$splitText[2]${sepOut}$splitText[1]]$splitText[2]]]`;
+
+            document.getElementById('result-area').textContent = template;
+        }
+
+        function copyLoop(btn) {
+            const text = document.getElementById('result-area').innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                btn.classList.add('success');
+                btn.innerHTML = '<i class="fa-solid fa-check"></i>';
+                setTimeout(() => {
+                    btn.classList.remove('success');
+                    btn.innerHTML = '<i class="fa-regular fa-copy"></i>';
+                }, 2000);
+            });
+        }
+
+        function resetFields() {
+            document.getElementById('esc-code').value = "";
+            generateLoop();
+        }
+
+        function setMethod(m) {
+            // Lógica para cambiar entre pestañas si añades más métodos
+            document.querySelectorAll('.method-tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // Iniciar
+        generateLoop();
+    </script>
+</body>
+
+</html>

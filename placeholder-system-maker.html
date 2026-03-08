@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BDScript Placeholder System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0b0b12;
+            --nav-bg: #0d0d16;
+            --card-bg: #16162a;
+            --input-bg: #1e1e38;
+            --text-main: #ffffff;
+            --text-muted: #9ba1a6;
+            --accent-purple: #5865f2;
+            --accent-glow: rgba(88, 101, 242, 0.3);
+            --btn-gradient: linear-gradient(90deg, #6366f1, #8b5cf6);
+            --transition: all 0.25s ease;
+            --success-green: #43b581;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            background-color: var(--nav-bg);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #1e1e2f;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .logo-icon {
+            background: var(--btn-gradient);
+            padding: 8px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-back-btn {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+        }
+
+        .nav-back-btn:hover {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* --- CONTENIDO --- */
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            gap: 25px;
+        }
+
+        .tool-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            position: relative;
+            /* Para posicionar el botón de copiar */
+        }
+
+        h3 {
+            margin-top: 0;
+            font-size: 1.1rem;
+            color: var(--accent-purple);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            background-color: var(--input-bg);
+            border: 2px solid #2d2d4d;
+            border-radius: 8px;
+            color: #d1d1f1;
+            padding: 12px;
+            font-family: inherit;
+            box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: var(--accent-purple);
+        }
+
+        /* --- FILAS DE PLACEHOLDERS --- */
+        #placeholder-list {
+            margin-bottom: 15px;
+        }
+
+        .placeholder-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 45px;
+            gap: 10px;
+            margin-bottom: 10px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn-remove {
+            background: #31314a;
+            color: #f04747;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-remove:hover {
+            background: #472a2a;
+        }
+
+        .btn-add {
+            background: transparent;
+            border: 2px dashed #2d2d4d;
+            color: var(--text-muted);
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-add:hover {
+            border-color: var(--accent-purple);
+            color: var(--text-main);
+        }
+
+        /* --- RESULTADO --- */
+        .result-wrapper {
+            position: relative;
+        }
+
+        #result-area {
+            background-color: #090915;
+            border: 1px solid #1e1e2f;
+            padding: 20px;
+            padding-right: 50px;
+            /* Espacio para el botón de copiar */
+            border-radius: 8px;
+            font-family: 'Consolas', monospace;
+            min-height: 50px;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        .btn-copy {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #2d2d4d;
+            color: var(--text-main);
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-copy:hover {
+            background-color: var(--accent-purple);
+        }
+
+        .btn-copy.copied {
+            background-color: var(--success-green);
+        }
+
+        .empty-msg {
+            color: #5a5a7a;
+            font-style: italic;
+        }
+
+        /* --- BOTONES FINALES --- */
+        .footer-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 10px;
+        }
+
+        .btn-danger {
+            background-color: transparent;
+            color: #f04747;
+            border: 1px solid #472a2a;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-danger:hover {
+            background: #472a2a;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo-section">
+            <div class="logo-icon">
+                <i class="fa-solid fa-arrows-rotate"></i>
+            </div>
+            <span>BDScript Placeholder System</span>
+        </div>
+        <a href="index.html" class="nav-back-btn">
+            <i class="fa-solid fa-house"></i> Go home
+        </a>
+    </nav>
+
+    <div class="container">
+
+        <div class="tool-card">
+            <h3><i class="fa-solid fa-keyboard"></i> Source Text</h3>
+            <textarea id="source-text" placeholder="Write the source text here, e.g.: Hello {username}!"
+                oninput="updateResult()"></textarea>
+        </div>
+
+        <div class="tool-card">
+            <h3><i class="fa-solid fa-list-check"></i> Define Placeholders</h3>
+            <div id="placeholder-list">
+            </div>
+            <button class="btn-add" onclick="addPlaceholderRow()">
+                <i class="fa-solid fa-plus"></i> Add New Placeholder
+            </button>
+        </div>
+
+        <div class="tool-card">
+            <h3><i class="fa-solid fa-code"></i> Generated Result</h3>
+            <div class="result-wrapper">
+                <button class="btn-copy" onclick="copyResult(this)" title="Copy code">
+                    <i class="fa-regular fa-copy"></i>
+                </button>
+                <div id="result-area" class="empty-msg">Fill in the source text and add placeholders to see the result.
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-actions">
+            <button class="btn-danger" onclick="resetAll()">
+                <i class="fa-solid fa-trash-can"></i> Reset All
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        function addPlaceholderRow() {
+            const container = document.getElementById('placeholder-list');
+            const row = document.createElement('div');
+            row.className = 'placeholder-row';
+            row.innerHTML = `
+                <input type="text" placeholder="{placeholder}" class="ph-key" oninput="updateResult()">
+                <input type="text" placeholder="Value (ej: $username[$authorID])" class="ph-val" oninput="updateResult()">
+                <button class="btn-remove" onclick="removeRow(this)"><i class="fa-solid fa-xmark"></i></button>
+            `;
+            container.appendChild(row);
+            updateResult();
+        }
+
+        function removeRow(btn) {
+            btn.parentElement.remove();
+            updateResult();
+        }
+
+        function updateResult() {
+            const sourceText = document.getElementById('source-text').value;
+            const rows = document.querySelectorAll('.placeholder-row');
+            const resultArea = document.getElementById('result-area');
+
+            if (!sourceText.trim() && rows.length === 0) {
+                resultArea.innerHTML = '<span class="empty-msg">Fill in the fields to generate the code.</span>';
+                return;
+            }
+
+            const originalTextPlaceholder = '[ORIGINAL_SOURCE]';
+            let finalResult = originalTextPlaceholder;
+
+            rows.forEach(row => {
+                const key = row.querySelector('.ph-key').value;
+                const val = row.querySelector('.ph-val').value;
+
+                if (key.trim() !== "") {
+                    finalResult = finalResult.replace(originalTextPlaceholder, `$replaceText[${originalTextPlaceholder};${key};${val}]`);
+                }
+            });
+
+            finalResult = finalResult.replace(originalTextPlaceholder, sourceText);
+            resultArea.textContent = finalResult || sourceText || "Waiting for input...";
+            resultArea.classList.remove('empty-msg');
+        }
+
+        function copyResult(btn) {
+            const text = document.getElementById('result-area').innerText;
+            if (!text || text.includes("Fill in the")) return;
+
+            navigator.clipboard.writeText(text).then(() => {
+                const icon = btn.querySelector('i');
+                btn.classList.add('copied');
+                icon.className = 'fa-solid fa-check';
+
+                setTimeout(() => {
+                    btn.classList.remove('copied');
+                    icon.className = 'fa-regular fa-copy';
+                }, 2000);
+            });
+        }
+
+        function resetAll() {
+            if (confirm("Are you sure you want to delete everything?")) {
+                document.getElementById('source-text').value = "";
+                document.getElementById('placeholder-list').innerHTML = "";
+                updateResult();
+            }
+        }
+
+        addPlaceholderRow();
+    </script>
+</body>
+
+</html>

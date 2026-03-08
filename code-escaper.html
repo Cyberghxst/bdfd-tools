@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Escaper - BDScript Tool</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0b0b12;
+            --nav-bg: #0d0d16;
+            --card-bg: #16162a;
+            --input-bg: #1e1e38;
+            --text-main: #ffffff;
+            --text-muted: #9ba1a6;
+            --accent-purple: #5865f2;
+            --success-green: #43b581;
+            --btn-gradient: linear-gradient(90deg, #6366f1, #8b5cf6);
+            --transition: all 0.25s ease;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            background-color: var(--nav-bg);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #1e1e2f;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            background: var(--btn-gradient);
+            padding: 8px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-back-btn {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+        }
+
+        .nav-back-btn:hover {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* --- CONTENIDO --- */
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .tool-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            margin-bottom: 25px;
+        }
+
+        h3 {
+            margin-top: 0;
+            font-size: 1.1rem;
+            color: var(--accent-purple);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 180px;
+            background-color: var(--input-bg);
+            border: 2px solid #2d2d4d;
+            border-radius: 12px;
+            color: #d1d1f1;
+            padding: 15px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.95rem;
+            resize: vertical;
+            box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        textarea:focus {
+            border-color: var(--accent-purple);
+        }
+
+        /* --- RESULTADO --- */
+        .result-container {
+            position: relative;
+            margin-top: 15px;
+        }
+
+        #output-code {
+            background-color: #090915;
+            border: 1px solid #1e1e2f;
+            padding: 20px;
+            padding-right: 60px;
+            border-radius: 12px;
+            font-family: 'Consolas', monospace;
+            min-height: 60px;
+            white-space: pre-wrap;
+            word-break: break-all;
+            color: #a5b4fc;
+        }
+
+        .btn-copy {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #2d2d4d;
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-copy:hover {
+            background: var(--accent-purple);
+        }
+
+        .btn-copy.success {
+            background: var(--success-green);
+        }
+
+        /* --- BOTONES --- */
+        .footer-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .btn-danger {
+            background-color: transparent;
+            color: #f04747;
+            border: 1px solid #472a2a;
+            padding: 10px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-danger:hover {
+            background: #472a2a;
+            color: white;
+        }
+
+        .hint {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo-section">
+            <div class="logo-icon">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <span>Code Escaper</span>
+        </div>
+        <a href="index.html" class="nav-back-btn">
+            <i class="fa-solid fa-house"></i> Go home
+        </a>
+    </nav>
+
+    <div class="container">
+
+        <div class="tool-card">
+            <h3><i class="fa-solid fa-terminal"></i> Original Input</h3>
+            <textarea id="input-text" placeholder="Paste your code here (eg: $username[$authorID])..."
+                oninput="escapeCode()"></textarea>
+
+            <div class="footer-actions">
+                <span class="hint">The code automatically escapes when typing.</span>
+                <button class="btn-danger" onclick="clearAll()">
+                    <i class="fa-solid fa-trash-can"></i> Clear All
+                </button>
+            </div>
+        </div>
+
+        <div class="tool-card">
+            <h3><i class="fa-solid fa-code"></i> Escaped Code</h3>
+            <div class="result-container">
+                <button class="btn-copy" id="copyBtn" onclick="copyToClipboard()" title="Copy escaped code">
+                    <i class="fa-regular fa-copy"></i>
+                </button>
+                <div id="output-code">Waiting for input...</div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function escapeCode() {
+            const input = document.getElementById('input-text').value;
+            const output = document.getElementById('output-code');
+
+            if (!input.trim()) {
+                output.textContent = "Waiting for input...";
+                output.style.color = "#5a5a7a";
+                return;
+            }
+
+            // Lógica de escape para BDScript
+            let escaped = input
+                .replace(/\$/g, '%{DOL}%')    // Escapar $
+                .replace(/\]/g, '%ESCAPED%')    // Escapar ]
+                .replace(/;/g, '%{-SEMICOL-}%')     // Escapar ;
+
+            output.textContent = escaped;
+            output.style.color = "#a5b4fc";
+        }
+
+        function copyToClipboard() {
+            const text = document.getElementById('output-code').innerText;
+            const btn = document.getElementById('copyBtn');
+            const icon = btn.querySelector('i');
+
+            if (text === "Waiting for input...") return;
+
+            navigator.clipboard.writeText(text).then(() => {
+                btn.classList.add('success');
+                icon.className = 'fa-solid fa-check';
+
+                setTimeout(() => {
+                    btn.classList.remove('success');
+                    icon.className = 'fa-regular fa-copy';
+                }, 2000);
+            });
+        }
+
+        function clearAll() {
+            document.getElementById('input-text').value = "";
+            escapeCode();
+        }
+    </script>
+
+</body>
+
+</html>
