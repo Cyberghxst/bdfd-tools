@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BDScript Looping Tool</title>
+    <title>Looping Tool - BDScript Ultimate Guide</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
@@ -16,6 +16,8 @@
             --text-muted: #9ba1a6;
             --accent-purple: #5865f2;
             --success-green: #43b581;
+            --error-red: #f04747;
+            --warning-orange: #f39c12;
             --btn-gradient: linear-gradient(90deg, #6366f1, #8b5cf6);
             --transition: all 0.25s ease;
         }
@@ -23,7 +25,7 @@
         body {
             background-color: var(--bg-color);
             color: var(--text-main);
-            font-family: 'Inter', sans-serif;
+            font-family: 'Inter', 'Segoe UI', sans-serif;
             margin: 0;
             padding: 0;
         }
@@ -53,7 +55,6 @@
             padding: 8px;
             border-radius: 8px;
             display: flex;
-            align-items: center;
         }
 
         .nav-back-btn {
@@ -67,40 +68,21 @@
             padding: 8px 16px;
             border-radius: 8px;
             background: rgba(255, 255, 255, 0.05);
-        }
-
-        /* --- TABS / MÉTODOS --- */
-        .method-selector {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-            background: #0d0d16;
-            padding: 5px;
-            border-radius: 12px;
-            width: fit-content;
-        }
-
-        .method-tab {
-            padding: 10px 20px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: 600;
-            color: var(--text-muted);
             transition: var(--transition);
         }
 
-        .method-tab.active {
-            background: var(--accent-purple);
-            color: white;
+        .nav-back-btn:hover {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.1);
         }
 
         /* --- LAYOUT --- */
         .container {
-            max-width: 1100px;
-            margin: 40px auto;
+            max-width: 1200px;
+            margin: 30px auto;
             padding: 0 20px;
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 300px 1fr;
             gap: 25px;
         }
 
@@ -110,6 +92,60 @@
             }
         }
 
+        /* --- SIDEBAR NAVIGATION --- */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .category-box {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 15px;
+            border: 1px solid #2d2d4d;
+        }
+
+        .category-title {
+            font-size: 0.75rem;
+            color: var(--accent-purple);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            font-weight: 800;
+            display: block;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 10px 12px;
+            border-radius: 8px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+        }
+
+        .nav-link.active {
+            background: var(--accent-purple);
+            color: white;
+            font-weight: 600;
+        }
+
+        /* --- MAIN CONTENT --- */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
         .tool-card {
             background-color: var(--card-bg);
             border-radius: 16px;
@@ -117,47 +153,69 @@
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
         }
 
-        h3 {
-            margin-top: 0;
-            font-size: 1rem;
-            color: var(--accent-purple);
-            text-transform: uppercase;
-            letter-spacing: 1px;
+        .method-info {
+            border-left: 4px solid var(--accent-purple);
+            background: rgba(88, 101, 242, 0.05);
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 20px;
+        }
+
+        .warning-banner {
+            border-left: 4px solid var(--error-red);
+            background: rgba(240, 71, 71, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            color: #ff8080;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
         }
 
         label {
             display: block;
-            margin-bottom: 8px;
             font-size: 0.85rem;
             color: var(--text-muted);
+            margin-bottom: 8px;
+            font-weight: 600;
         }
 
         input,
         textarea {
             width: 100%;
-            background-color: var(--input-bg);
+            background: var(--input-bg);
             border: 2px solid #2d2d4d;
             border-radius: 8px;
             color: #d1d1f1;
             padding: 12px;
             margin-bottom: 15px;
-            box-sizing: border-box;
-            outline: none;
             font-family: 'Consolas', monospace;
+            outline: none;
+            box-sizing: border-box;
         }
 
-        /* --- RESULTADO --- */
-        .result-box {
-            background-color: #090915;
+        input:focus,
+        textarea:focus {
+            border-color: var(--accent-purple);
+        }
+
+        /* --- OUTPUT --- */
+        .result-container {
+            position: relative;
+            margin-top: 10px;
+        }
+
+        .code-output {
+            background: #090915;
             border: 1px solid #1e1e2f;
             padding: 20px;
-            border-radius: 8px;
+            padding-right: 60px;
+            border-radius: 10px;
             font-family: 'Consolas', monospace;
-            position: relative;
-            min-height: 100px;
+            font-size: 0.9rem;
             white-space: pre-wrap;
             word-break: break-all;
-            font-size: 0.9rem;
+            color: #a5b4fc;
+            min-height: 50px;
         }
 
         .btn-copy {
@@ -170,25 +228,51 @@
             padding: 8px;
             border-radius: 6px;
             cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-copy:hover {
+            background: var(--accent-purple);
         }
 
         .btn-copy.success {
             background: var(--success-green);
         }
 
-        .warning-box {
-            background: rgba(255, 166, 0, 0.1);
-            border-left: 4px solid orange;
-            padding: 15px;
-            margin-top: 20px;
-            font-size: 0.85rem;
-            color: #ffcc66;
+        .btn-danger {
+            background: transparent;
+            color: var(--error-red);
+            border: 1px solid #472a2a;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
         }
 
-        .footer-actions {
-            grid-column: 1 / -1;
-            display: flex;
-            justify-content: flex-end;
+        .btn-danger:hover {
+            background: #472a2a;
+            color: white;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            margin-top: 50px;
+            padding: 30px;
+            text-align: center;
+            border-top: 1px solid #1e1e2f;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--accent-purple);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
         }
     </style>
 </head>
@@ -197,84 +281,190 @@
 
     <nav>
         <div class="logo-section">
-            <div class="logo-icon"><i class="fa-solid fa-rotate"></i></div>
+            <div class="logo-icon"><i class="fa-solid fa-repeat"></i></div>
             <span>Looping Tool</span>
         </div>
-        <a href="index.html" class="nav-back-btn"><i class="fa-solid fa-house"></i> Go home</a>
+        <a href="index.html" class="nav-back-btn"><i class="fa-solid fa-house"></i> Back Home</a>
     </nav>
 
     <div class="container">
-
-        <div class="tool-card">
-            <h3><i class="fa-solid fa-sliders"></i> Settings</h3>
-
-            <div class="method-selector">
-                <div class="method-tab active" onclick="setMethod('eval')">For Each Method (Safe)</div>
-                <div class="method-tab" title="Próximamente">For Each Method (Unsafe)</div>
+        <aside class="sidebar">
+            <div class="category-box">
+                <span class="category-title">For Each Loop</span>
+                <div class="nav-link active" onclick="switchMethod('foreach-safe', this)">Safe Method</div>
+                <div class="nav-link" onclick="switchMethod('foreach-unsafe', this)">Unsafe Method</div>
             </div>
+            <div class="category-box">
+                <span class="category-title">Fixed Amount</span>
+                <div class="nav-link" onclick="switchMethod('fixed-sub', this)">$sub Method</div>
+                <div class="nav-link" onclick="switchMethod('fixed-repeat', this)">$repeatMessage</div>
+                <div class="nav-link" onclick="switchMethod('fixed-advanced', this)">Advanced Method</div>
+            </div>
+            <div class="category-box">
+                <span class="category-title">Constant Loop</span>
+                <div class="nav-link" onclick="switchMethod('constant-ondelete', this)">$onMessageDelete</div>
+            </div>
+        </aside>
 
-            <label>Code to loop (Escaped Code)</label>
-            <textarea id="esc-code" placeholder="Ej: %{DOL}%username[%{DOL}%url[decode\;<ELEMENT>\]]"
-                oninput="generateLoop()"></textarea>
+        <main class="main-content">
 
-            <label>Element Name (Iter Variable)</label>
-            <input type="text" id="element-name" value="<ELEMENT>" oninput="generateLoop()">
-
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-                <div>
-                    <label>Input Separator</label>
-                    <input type="text" id="sep-in" value=", " oninput="generateLoop()">
+            <div class="tool-card">
+                <h2 id="method-name" style="margin-top:0; font-size:1.4rem;">For Each: Safe Method</h2>
+                <div id="method-description" class="method-info">
+                    Iterates through a list securely using URL encoding to prevent code injection.
                 </div>
-                <div>
-                    <label>Output Separator</label>
-                    <input type="text" id="sep-out" value=" - " oninput="generateLoop()">
+
+                <div id="danger-zone"></div>
+
+                <div id="inputs-container">
+                </div>
+
+                <button class="btn-danger" onclick="clearInputs()">Clear All Fields</button>
+            </div>
+
+            <div class="tool-card">
+                <h3><i class="fa-solid fa-code"></i> Generated Code</h3>
+                <div class="result-container">
+                    <button class="btn-copy" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i></button>
+                    <div id="output-area" class="code-output"></div>
                 </div>
             </div>
 
-            <label>List (Input)</label>
-            <input type="text" id="list-data" value="1, 2, 3" oninput="generateLoop()">
-        </div>
-
-        <div class="tool-card">
-            <h3><i class="fa-solid fa-code"></i> Generated Code</h3>
-            <div class="result-wrapper">
-                <div id="result-area" class="result-box"></div>
-                <button class="btn-copy" onclick="copyLoop(this)"><i class="fa-regular fa-copy"></i></button>
-            </div>
-
-            <div class="warning-box">
-                <i class="fa-solid fa-triangle-exclamation"></i> <strong>Note:</strong> If you use the element more than
-                once in your code,
-                remember to store it in a variable: <br>
-                <code>%{DOL}%var[c\;%{DOL}%url[decode\;<ELEMENT>\]]</code>
-            </div>
-
-            <div class="footer-actions" style="margin-top: 20px;">
-                <button class="btn-danger"
-                    style="background: transparent; color: #f04747; border: 1px solid #472a2a; padding: 10px 20px; border-radius: 8px; cursor:pointer;"
-                    onclick="resetFields()">Limpiar Todo</button>
-            </div>
-        </div>
-
+        </main>
     </div>
 
+    <footer>
+        Created with methods by <a href="https://github.com/Ak-70" target="_blank">Ak-70</a>
+    </footer>
+
     <script>
-        function generateLoop() {
-            const code = document.getElementById('esc-code').value || '<ESCAPED_CODE>';
-            const element = document.getElementById('element-name').value || '<ELEMENT>';
-            const list = document.getElementById('list-data').value || '<LIST>';
-            const sepIn = document.getElementById('sep-in').value || ', ';
-            const sepOut = document.getElementById('sep-out').value || ' - ';
+        let currentMethod = 'foreach-safe';
 
-            // Construcción del Template de BDScript (Método Eval Seguro)
-            const template = `$textSplit[${code};${element}]
-$url[decode;$eval[$splitText[1]$replaceText[$url[encode;${list}];$url[encode;${sepIn}];$splitText[2]${sepOut}$splitText[1]]$splitText[2]]]`;
+        const methods = {
+            'foreach-safe': {
+                name: "For Each: Safe Method",
+                desc: "The safest way to loop. It uses URL encoding to prevent malicious input from executing code.",
+                inputs: [
+                    { id: 'esc-code', label: 'Escaped Code (Action)', type: 'textarea', placeholder: 'Code to run for each item...' },
+                    { id: 'element', label: 'Element Name', type: 'text', placeholder: 'e.g., item', val: 'item' },
+                    { id: 'list', label: 'List Data', type: 'text', placeholder: '1, 2, 3', val: '1, 2, 3' },
+                    { id: 'sep-in', label: 'Input Separator', type: 'text', val: ', ' },
+                    { id: 'sep-out', label: 'Output Separator', type: 'text', val: ' - ' }
+                ],
+                generator: () => {
+                    const c = v('esc-code'), e = v('element'), l = v('list'), si = v('sep-in'), so = v('sep-out');
+                    return `$textSplit[${c};${e}]\n$url[decode;$eval[$splitText[1]$replaceText[$url[encode;${l}];$url[encode;${si}];$splitText[2]${so}$splitText[1]]$splitText[2]]]`;
+                }
+            },
+            'foreach-unsafe': {
+                name: "For Each: Unsafe Method",
+                desc: "Faster but dangerous. DO NOT use if the input list comes from untrusted users.",
+                warning: "WARNING: Malicious code in the input list will be executed!",
+                inputs: [
+                    { id: 'esc-code', label: 'Escaped Code (Action)', type: 'textarea', placeholder: 'Code to run...' },
+                    { id: 'element', label: 'Element Name', type: 'text', val: 'item' },
+                    { id: 'list', label: 'List Data', type: 'text', val: '1, 2, 3' },
+                    { id: 'sep-in', label: 'Input Separator', type: 'text', val: ', ' },
+                    { id: 'sep-out', label: 'Output Separator', type: 'text', val: ' - ' }
+                ],
+                generator: () => {
+                    const c = v('esc-code'), e = v('element'), l = v('list'), si = v('sep-in'), so = v('sep-out');
+                    return `$textSplit[${c};${e}]\n$eval[$splitText[1]$replaceText[${l};${si};$splitText[2]${so}$splitText[1]]$splitText[2]]`;
+                }
+            },
+            'fixed-sub': {
+                name: "Fixed Amount: $sub Method",
+                desc: "Uses math limits to generate nines. Max capacity: 38 iterations.",
+                inputs: [
+                    { id: 'amount', label: 'Amount of Times (Max 38)', type: 'text', val: '38' },
+                    { id: 'esc-code', label: 'Escaped Code', type: 'textarea', placeholder: '%{DOL}%clear[100]' }
+                ],
+                generator: () => {
+                    const a = v('amount'), c = v('esc-code');
+                    return `$eval[$replaceText[$sub[1e${a};1];9;${c}]]`;
+                }
+            },
+            'fixed-repeat': {
+                name: "Fixed Amount: $repeatMessage",
+                desc: "Repeats code using BDFD's native function. Best for small numbers or simple multiples.",
+                inputs: [
+                    { id: 'm1', label: 'Multiplier 1 (Max 10)', type: 'text', val: '5' },
+                    { id: 'm2', label: 'Multiplier 2 (Max 10)', type: 'text', val: '2' },
+                    { id: 'esc-code', label: 'Escaped Code', type: 'textarea' }
+                ],
+                generator: () => {
+                    const m1 = v('m1'), m2 = v('m2'), c = v('esc-code');
+                    return `$eval[$repeatMessage[${m1};$repeatMessage[${m2};${c}]]]`;
+                }
+            },
+            'fixed-advanced': {
+                name: "Fixed Amount: Advanced Method",
+                desc: "Complex math loop. Can handle thousands of iterations.",
+                inputs: [
+                    { id: 'amount', label: 'Number of Times', type: 'text', val: '100' },
+                    { id: 'code', label: 'Code to Run (Not Escaped)', type: 'textarea' }
+                ],
+                generator: () => {
+                    const a = v('amount'), c = v('code');
+                    return `$var[amount;${a}]\n\n$async[code]\n    ${c}\n$endasync\n\n$var[x;$sum[1e$calculate[$var[amount]**0.125+1];-1]]\n$eval[$repeatMessage[3;$$c[]var[x\\;$$c[]replaceText[$$c[]var[x]\\;9\\;$$c[]var[x]\\\]\\\]\\\]\]\n$eval[$replaceText[$cropText[$var[x];$var[amount];];9;$trimSpace[$await[code]]]]`;
+                }
+            },
+            'constant-ondelete': {
+                name: "Constant Loop: $onMessageDelete",
+                desc: "Creates a loop that triggers itself when the bot deletes its own message.",
+                inputs: [
+                    { id: 'code', label: 'Code to execute in each cycle', type: 'textarea' },
+                    { id: 'delay', label: 'Delay (e.g. 2s)', type: 'text', val: '2s' }
+                ],
+                generator: () => {
+                    const c = v('code'), d = v('delay');
+                    return `// Trigger: $onMessageDelete[$getServerVar[loop]]\n$nomention\n$onlyIf[$messageID==$getChannelVar[loop];]\n\n${c}\n\n$replyIn[${d}]\n$var[id;$sendMessage[.;true]]\n$setChannelVar[loop;$var[id]]\n$deleteMessage[$channelID;$var[id]]`;
+                }
+            }
+        };
 
-            document.getElementById('result-area').textContent = template;
+        function v(id) { return document.getElementById(id)?.value || ''; }
+
+        function switchMethod(id, el) {
+            currentMethod = id;
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            el.classList.add('active');
+            renderInputs();
         }
 
-        function copyLoop(btn) {
-            const text = document.getElementById('result-area').innerText;
+        function renderInputs() {
+            const method = methods[currentMethod];
+            document.getElementById('method-name').innerText = method.name;
+            document.getElementById('method-description').innerText = method.desc;
+
+            const danger = document.getElementById('danger-zone');
+            danger.innerHTML = method.warning ? `<div class="warning-banner">${method.warning}</div>` : '';
+
+            const container = document.getElementById('inputs-container');
+            container.innerHTML = '';
+
+            method.inputs.forEach(input => {
+                const label = document.createElement('label');
+                label.innerText = input.label;
+                container.appendChild(label);
+
+                const field = document.createElement(input.type === 'textarea' ? 'textarea' : 'input');
+                field.id = input.id;
+                field.placeholder = input.placeholder || '';
+                if (input.val) field.value = input.val;
+                field.oninput = generate;
+                container.appendChild(field);
+            });
+            generate();
+        }
+
+        function generate() {
+            const output = methods[currentMethod].generator();
+            document.getElementById('output-area').textContent = output;
+        }
+
+        function copyCode(btn) {
+            const text = document.getElementById('output-area').textContent;
             navigator.clipboard.writeText(text).then(() => {
                 btn.classList.add('success');
                 btn.innerHTML = '<i class="fa-solid fa-check"></i>';
@@ -285,20 +475,19 @@ $url[decode;$eval[$splitText[1]$replaceText[$url[encode;${list}];$url[encode;${s
             });
         }
 
-        function resetFields() {
-            document.getElementById('esc-code').value = "";
-            generateLoop();
+        function clearInputs() {
+            const method = methods[currentMethod];
+            method.inputs.forEach(input => {
+                const field = document.getElementById(input.id);
+                if (field) field.value = '';
+            });
+            generate();
         }
 
-        function setMethod(m) {
-            // Lógica para cambiar entre pestañas si añades más métodos
-            document.querySelectorAll('.method-tab').forEach(t => t.classList.remove('active'));
-            event.target.classList.add('active');
-        }
-
-        // Iniciar
-        generateLoop();
+        // Init first method
+        renderInputs();
     </script>
+
 </body>
 
 </html>
