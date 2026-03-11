@@ -200,52 +200,53 @@
             <div class="logo-icon"><i class="fa-solid fa-rotate"></i></div>
             <span>Looping Tool</span>
         </div>
-        <a href="index.html" class="nav-back-btn"><i class="fa-solid fa-house"></i> Página Principal</a>
+        <a href="index.html" class="nav-back-btn"><i class="fa-solid fa-house"></i> Go home</a>
     </nav>
 
     <div class="container">
 
         <div class="tool-card">
-            <h3><i class="fa-solid fa-sliders"></i> Configuración</h3>
+            <h3><i class="fa-solid fa-sliders"></i> Settings</h3>
 
             <div class="method-selector">
                 <div class="method-tab active" onclick="setMethod('eval')">For Each Method (Safe)</div>
                 <div class="method-tab" title="Próximamente">For Each Method (Unsafe)</div>
             </div>
 
-            <label>Código a repetir (Escaped Code)</label>
-            <textarea id="esc-code" placeholder="Ej: %{DOL}%username[%{DOL}%url[decode\;Element\]]"
+            <label>Code to loop (Escaped Code)</label>
+            <textarea id="esc-code" placeholder="Ej: %{DOL}%username[%{DOL}%url[decode\;<ELEMENT>\]]"
                 oninput="generateLoop()"></textarea>
 
-            <label>Nombre del Elemento (Variable de iteración)</label>
-            <input type="text" id="element-name" value="Element" oninput="generateLoop()">
+            <label>Element Name (Iter Variable)</label>
+            <input type="text" id="element-name" value="<ELEMENT>" oninput="generateLoop()">
 
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
                 <div>
-                    <label>Separador Entrada</label>
+                    <label>Input Separator</label>
                     <input type="text" id="sep-in" value=", " oninput="generateLoop()">
                 </div>
                 <div>
-                    <label>Separador Salida</label>
+                    <label>Output Separator</label>
                     <input type="text" id="sep-out" value=" - " oninput="generateLoop()">
                 </div>
             </div>
 
-            <label>Lista de Datos (Input)</label>
+            <label>List (Input)</label>
             <input type="text" id="list-data" value="1, 2, 3" oninput="generateLoop()">
         </div>
 
         <div class="tool-card">
-            <h3><i class="fa-solid fa-code"></i> Código Generado</h3>
+            <h3><i class="fa-solid fa-code"></i> Generated Code</h3>
             <div class="result-wrapper">
                 <div id="result-area" class="result-box"></div>
                 <button class="btn-copy" onclick="copyLoop(this)"><i class="fa-regular fa-copy"></i></button>
             </div>
 
             <div class="warning-box">
-                <i class="fa-solid fa-triangle-exclamation"></i> <strong>Nota:</strong> Si usas el elemento más de una
-                vez en tu código, recuerda guardarlo en una variable: <br>
-                <code>%{DOL}%var[c\;%{DOL}%url[decode\;Element\]]</code>
+                <i class="fa-solid fa-triangle-exclamation"></i> <strong>Note:</strong> If you use the element more than
+                once in your code,
+                remember to store it in a variable: <br>
+                <code>%{DOL}%var[c\;%{DOL}%url[decode\;<ELEMENT>\]]</code>
             </div>
 
             <div class="footer-actions" style="margin-top: 20px;">
@@ -260,7 +261,7 @@
     <script>
         function generateLoop() {
             const code = document.getElementById('esc-code').value || '<ESCAPED_CODE>';
-            const element = document.getElementById('element-name').value || 'Element';
+            const element = document.getElementById('element-name').value || '<ELEMENT>';
             const list = document.getElementById('list-data').value || '<LIST>';
             const sepIn = document.getElementById('sep-in').value || ', ';
             const sepOut = document.getElementById('sep-out').value || ' - ';
